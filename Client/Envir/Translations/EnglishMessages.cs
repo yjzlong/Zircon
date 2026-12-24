@@ -81,6 +81,7 @@ namespace Client.Envir.Translations
         public override string GameSceneThrowTooFar { get; set; } = "Unable to throw {0}, Your target is too far.";
         public override string GameSceneHoldTooHeavy { get; set; } = "Unable to hold {0}, it is too heavy.";
         public override string GameSceneNeedFishingRod { get; set; } = "Unable to hold {0}, must be holding fishing rod.";
+        public override string FishingRemoveCostume { get; set; } = "Remove your costume before fishing.";
         public override string GameSceneWearTooHeavy { get; set; } = "Unable to wear {0}, it is too heavy.";
         public override string ChatLayoutLoaded { get; set; } = "Chat Layout Loaded";
         public override string ChatLayoutSaved { get; set; } = "Chat Layout Saved";
@@ -215,6 +216,18 @@ namespace Client.Envir.Translations
         public override string CommonControlConfigWindowUITabLogChatLabel { get; set; } = "Log Chat";
         public override string CommonControlConfigWindowGraphicsTabDrawEffectsLabel { get; set; } = "Draw Effects";
         public override string CommonControlConfigWindowGraphicsTabDrawWeatherLabel { get; set; } = "Draw Weather";
+        public override string CommonControlConfigWindowGraphicsTabUIUpscaling { get; set; } = "UI Upscaling";
+        public override string CommonControlConfigWindowGraphicsTabFontRendering { get; set; } = "Font Rendering";
+        public override string CommonControlConfigWindowGraphicsTabHighQuality { get; set; } = "High Quality";
+        public override string CommonControlConfigWindowGraphicsTabFontFamily { get; set; } = "Font Family";
+        public override string CommonControlConfigWindowGraphicsTabTextOutline { get; set; } = "Text Outline";
+        public override string CommonControlConfigWindowGraphicsTabThin { get; set; } = "Thin";
+        public override string CommonControlConfigWindowGraphicsTabStandard { get; set; } = "Standard";
+        public override string CommonControlConfigWindowGraphicsTabTextureUpscalingLabel { get; set; } = "Texture Upscaling";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleOriginal { get; set; } = "Original";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleSmooth { get; set; } = "Smooth";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleSharp { get; set; } = "Sharp";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleEnhanced { get; set; } = "Enhanced";
         public override string CommonControlConfigWindowGraphicsTabColourGradingLabel { get; set; } = "Colour Grading";
         public override string CommonControlConfigWindowGameTabShowTargetOutlineLabel { get; set; } = "Target Outline";
         public override string CommonControlConfigWindowGameTabObservableLabel { get; set; } = "Observable";

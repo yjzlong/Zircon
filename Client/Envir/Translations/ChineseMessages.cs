@@ -82,6 +82,7 @@ namespace Client.Envir.Translations
         public override string GameSceneThrowTooFar { get; set; } = "目标距离太远，无法使用{0}";
         public override string GameSceneHoldTooHeavy { get; set; } = "无法手持 {0}，该物品过重。";
         public override string GameSceneNeedFishingRod { get; set; } = "无法手持 {0}，必须先手持钓竿。";
+        public override string FishingRemoveCostume { get; set; } = "请先脱下时装再钓鱼。";
         public override string GameSceneWearTooHeavy { get; set; } = "无法穿戴 {0}，该物品过重。";
         public override string ChatLayoutLoaded { get; set; } = "聊天布局已加载。";
         public override string ChatLayoutSaved { get; set; } = "聊天布局已保存。";
@@ -214,6 +215,18 @@ namespace Client.Envir.Translations
         public override string CommonControlConfigWindowUITabLogChatLabel { get; set; } = "聊天日志";
         public override string CommonControlConfigWindowGraphicsTabDrawEffectsLabel { get; set; } = "特效绘制";
         public override string CommonControlConfigWindowGraphicsTabDrawWeatherLabel { get; set; } = "天气绘制";
+        public override string CommonControlConfigWindowGraphicsTabUIUpscaling { get; set; } = "界面纹理放大";
+        public override string CommonControlConfigWindowGraphicsTabFontRendering { get; set; } = "字体渲染";
+        public override string CommonControlConfigWindowGraphicsTabHighQuality { get; set; } = "高质量";
+        public override string CommonControlConfigWindowGraphicsTabFontFamily { get; set; } = "字体";
+        public override string CommonControlConfigWindowGraphicsTabTextOutline { get; set; } = "文字描边";
+        public override string CommonControlConfigWindowGraphicsTabThin { get; set; } = "细";
+        public override string CommonControlConfigWindowGraphicsTabStandard { get; set; } = "标准";
+        public override string CommonControlConfigWindowGraphicsTabTextureUpscalingLabel { get; set; } = "纹理放大";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleOriginal { get; set; } = "原始";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleSmooth { get; set; } = "平滑";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleSharp { get; set; } = "锐利";
+        public override string CommonControlConfigWindowGraphicsTabUpscaleEnhanced { get; set; } = "增强";
         public override string CommonControlConfigWindowGraphicsTabColourGradingLabel { get; set; } = "色彩分级";
         public override string CommonControlConfigWindowGameTabShowTargetOutlineLabel { get; set; } = "目标轮廓";
         public override string CommonControlConfigWindowGameTabObservableLabel { get; set; } = "允许观察";

@@ -317,14 +317,20 @@ namespace Client.Scenes.Views
             if (!TextureValid)
                 CreateTexture();
 
-            if (!TextureValid || !Config.ColourGrading || MapInfo == null)
+            // Only reconstruct the completed world. Names and UI render separately.
+            SizeF pixel = RenderingPipelineManager.GetBackBufferPixelSize();
+            TextureUpscaleMode mode = pixel.Width < 1F && pixel.Height < 1F && Config.TextureUpscaling is >= 1 and <= 3
+                ? (TextureUpscaleMode)Config.TextureUpscaling
+                : TextureUpscaleMode.Original;
+            bool gradeEnabled = Config.ColourGrading && MapInfo != null;
+            if (!TextureValid || (!gradeEnabled && mode == TextureUpscaleMode.Original))
             {
                 DrawMapTexture();
                 return;
             }
 
-            ColourGradePreset grade = GetColourGradePreset();
-            RenderingPipelineManager.EnableColourGradeEffect(grade.Exposure, grade.Contrast, grade.Saturation, grade.Tint, grade.TintStrength);
+            ColourGradePreset grade = gradeEnabled ? GetColourGradePreset() : new ColourGradePreset(0F, 1F, 1F, Color.White, 0F);
+            RenderingPipelineManager.EnableColourGradeEffect(grade.Exposure, grade.Contrast, grade.Saturation, grade.Tint, grade.TintStrength, mode);
 
             try
             {
@@ -1268,6 +1274,15 @@ namespace Client.Scenes.Views
 
             if (FishingState != FishingState.None || AutoCast)
             {
+                if (GameScene.Game.Equipment[(int)EquipmentSlot.Costume] != null)
+                {
+                    FishingState = FishingState.None;
+                    AutoCast = false;
+                    MapButtons &= ~MouseButtons.Left;
+                    GameScene.Game.ReceiveChat(CEnvir.Language.FishingRemoveCostume, MessageType.System);
+                    return;
+                }
+
                 if (CEnvir.Now > User.AttackTime)
                 {
                     if (FishingState == FishingState.Reel)
